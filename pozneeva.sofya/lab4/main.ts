@@ -1,4 +1,4 @@
-import { Dish, Restaurant } from "./model.js";
+import {Dish, Restaurant} from './model.js';
 
 interface StoredDish {
   name: string;
@@ -13,7 +13,7 @@ interface StoredRestaurant {
 let restaurants: Restaurant[] = loadRestaurants();
 
 function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === "object" && value !== null;
+  return typeof value === 'object' && value !== null;
 }
 
 function isStoredDish(value: unknown): value is StoredDish {
@@ -22,14 +22,14 @@ function isStoredDish(value: unknown): value is StoredDish {
   }
 
   return (
-    typeof value.name === "string" &&
-    typeof value.price === "number" &&
+    typeof value.name === 'string' &&
+    typeof value.price === 'number' &&
     Number.isFinite(value.price)
   );
 }
 
 function isStoredRestaurant(value: unknown): value is StoredRestaurant {
-  if (!isRecord(value) || typeof value.name !== "string") {
+  if (!isRecord(value) || typeof value.name !== 'string') {
     return false;
   }
 
@@ -40,7 +40,7 @@ function isStoredRestaurant(value: unknown): value is StoredRestaurant {
 }
 
 function loadRestaurants(): Restaurant[] {
-  const savedData = localStorage.getItem("restaurants");
+  const savedData = localStorage.getItem('restaurants');
 
   if (!savedData) {
     return [];
@@ -70,7 +70,7 @@ function loadRestaurants(): Restaurant[] {
 }
 
 function saveRestaurants(): void {
-  localStorage.setItem("restaurants", JSON.stringify(restaurants));
+  localStorage.setItem('restaurants', JSON.stringify(restaurants));
 }
 
 function addRestaurantAsync(restaurant: Restaurant): Promise<void> {
@@ -115,44 +115,44 @@ function removeDishAsync(
 }
 
 async function loadRestaurantCard(): Promise<HTMLLIElement> {
-  const response = await fetch("./components/restaurantCard.html");
+  const response = await fetch('./components/restaurantCard.html');
 
   if (!response.ok) {
-    throw new Error("Не удалось загрузить шаблон карточки ресторана");
+    throw new Error('Не удалось загрузить шаблон карточки ресторана');
   }
 
   const html = await response.text();
-  const template = document.createElement("template");
+  const template = document.createElement('template');
   template.innerHTML = html.trim();
 
   const card = template.content.firstElementChild;
 
   if (!(card instanceof HTMLLIElement)) {
-    throw new Error("Шаблон карточки ресторана должен содержать элемент li");
+    throw new Error('Шаблон карточки ресторана должен содержать элемент li');
   }
 
   return card;
 }
 
 async function addDish(restaurant: Restaurant): Promise<void> {
-  const response = await fetch("./components/dishForm.html");
+  const response = await fetch('./components/dishForm.html');
 
   if (!response.ok) {
-    throw new Error("Не удалось загрузить форму добавления блюда");
+    throw new Error('Не удалось загрузить форму добавления блюда');
   }
 
   const html = await response.text();
-  const template = document.createElement("template");
+  const template = document.createElement('template');
   template.innerHTML = html.trim();
 
   const dialog =
-    template.content.querySelector<HTMLDialogElement>(".dish-dialog");
-  const form = template.content.querySelector<HTMLFormElement>(".dish-form");
+    template.content.querySelector<HTMLDialogElement>('.dish-dialog');
+  const form = template.content.querySelector<HTMLFormElement>('.dish-form');
   const cancelButton =
-    template.content.querySelector<HTMLButtonElement>(".cancel-button");
+    template.content.querySelector<HTMLButtonElement>('.cancel-button');
 
   if (!dialog || !form || !cancelButton) {
-    throw new Error("Не удалось найти элементы формы добавления блюда");
+    throw new Error('Не удалось найти элементы формы добавления блюда');
   }
 
   document.body.append(dialog);
@@ -163,14 +163,14 @@ async function addDish(restaurant: Restaurant): Promise<void> {
     dialog.remove();
   };
 
-  cancelButton.addEventListener("click", closeDialog);
+  cancelButton.addEventListener('click', closeDialog);
 
-  form.addEventListener("submit", async (event: SubmitEvent) => {
+  form.addEventListener('submit', async (event: SubmitEvent) => {
     event.preventDefault();
 
     const formData = new FormData(form);
-    const dishName = String(formData.get("dishName") ?? "").trim();
-    const dishPrice = Number(formData.get("dishPrice"));
+    const dishName = String(formData.get('dishName') ?? '').trim();
+    const dishPrice = Number(formData.get('dishPrice'));
 
     if (!dishName || !Number.isFinite(dishPrice) || dishPrice < 0) {
       return;
@@ -186,16 +186,16 @@ function displayMenu(restaurant: Restaurant, menuList: HTMLUListElement): void {
   menuList.replaceChildren();
 
   for (const dish of restaurant.menu) {
-    const listItem = document.createElement("li");
-    const dishInfo = document.createElement("span");
-    const deleteButton = document.createElement("button");
+    const listItem = document.createElement('li');
+    const dishInfo = document.createElement('span');
+    const deleteButton = document.createElement('button');
 
     dishInfo.textContent = `${dish.name} — ${dish.price} руб.`;
-    deleteButton.type = "button";
-    deleteButton.className = "delete-dish";
-    deleteButton.textContent = "Удалить блюдо";
+    deleteButton.type = 'button';
+    deleteButton.className = 'delete-dish';
+    deleteButton.textContent = 'Удалить блюдо';
 
-    deleteButton.addEventListener("click", async () => {
+    deleteButton.addEventListener('click', async () => {
       await removeDishAsync(restaurant, dish.name);
       await updateInterface();
     });
@@ -209,13 +209,13 @@ async function createRestaurantCard(
   restaurant: Restaurant,
 ): Promise<HTMLLIElement> {
   const card = await loadRestaurantCard();
-  const name = card.querySelector<HTMLHeadingElement>(".restaurant-name");
-  const count = card.querySelector<HTMLElement>(".menu-count-value");
-  const showMenuButton = card.querySelector<HTMLButtonElement>(".show-menu");
-  const hideMenuButton = card.querySelector<HTMLButtonElement>(".hide-menu");
+  const name = card.querySelector<HTMLHeadingElement>('.restaurant-name');
+  const count = card.querySelector<HTMLElement>('.menu-count-value');
+  const showMenuButton = card.querySelector<HTMLButtonElement>('.show-menu');
+  const hideMenuButton = card.querySelector<HTMLButtonElement>('.hide-menu');
   const insertDishButton =
-    card.querySelector<HTMLButtonElement>(".insert-dish");
-  const menuList = card.querySelector<HTMLUListElement>(".menu-list");
+    card.querySelector<HTMLButtonElement>('.insert-dish');
+  const menuList = card.querySelector<HTMLUListElement>('.menu-list');
   const deleteRestaurantButton = card.querySelector<HTMLButtonElement>(
     '[data-testid="delete-entity"]',
   );
@@ -229,30 +229,30 @@ async function createRestaurantCard(
     !menuList ||
     !deleteRestaurantButton
   ) {
-    throw new Error("Не удалось найти необходимые элементы карточки ресторана");
+    throw new Error('Не удалось найти необходимые элементы карточки ресторана');
   }
 
   name.textContent = restaurant.name;
   count.textContent = String(restaurant.menuSize);
   displayMenu(restaurant, menuList);
 
-  showMenuButton.addEventListener("click", () => {
+  showMenuButton.addEventListener('click', () => {
     menuList.hidden = false;
     showMenuButton.hidden = true;
     hideMenuButton.hidden = false;
   });
 
-  hideMenuButton.addEventListener("click", () => {
+  hideMenuButton.addEventListener('click', () => {
     menuList.hidden = true;
     hideMenuButton.hidden = true;
     showMenuButton.hidden = false;
   });
 
-  insertDishButton.addEventListener("click", async () => {
+  insertDishButton.addEventListener('click', async () => {
     await addDish(restaurant);
   });
 
-  deleteRestaurantButton.addEventListener("click", async () => {
+  deleteRestaurantButton.addEventListener('click', async () => {
     await removeRestaurantAsync(restaurant);
     await updateInterface();
   });
@@ -266,7 +266,7 @@ async function displayRestaurants(): Promise<void> {
   );
 
   if (!restaurantList) {
-    throw new Error("Не найден список ресторанов");
+    throw new Error('Не найден список ресторанов');
   }
 
   restaurantList.replaceChildren();
@@ -287,9 +287,9 @@ async function main(): Promise<void> {
     '[data-testid="entity-form"]',
   );
   const showRestaurantsButton =
-    document.querySelector<HTMLButtonElement>("#showRestaurants");
+    document.querySelector<HTMLButtonElement>('#showRestaurants');
   const hideRestaurantsButton =
-    document.querySelector<HTMLButtonElement>("#hideRestaurants");
+    document.querySelector<HTMLButtonElement>('#hideRestaurants');
   const restaurantList = document.querySelector<HTMLUListElement>(
     '[data-testid="entity-list"]',
   );
@@ -300,14 +300,14 @@ async function main(): Promise<void> {
     !hideRestaurantsButton ||
     !restaurantList
   ) {
-    throw new Error("Не удалось найти основные элементы страницы");
+    throw new Error('Не удалось найти основные элементы страницы');
   }
 
-  restaurantForm.addEventListener("submit", async (event: SubmitEvent) => {
+  restaurantForm.addEventListener('submit', async (event: SubmitEvent) => {
     event.preventDefault();
 
     const formData = new FormData(restaurantForm);
-    const restaurantName = String(formData.get("name") ?? "").trim();
+    const restaurantName = String(formData.get('name') ?? '').trim();
 
     if (!restaurantName) {
       return;
@@ -318,13 +318,13 @@ async function main(): Promise<void> {
     await updateInterface();
   });
 
-  showRestaurantsButton.addEventListener("click", () => {
+  showRestaurantsButton.addEventListener('click', () => {
     restaurantList.hidden = false;
     showRestaurantsButton.hidden = true;
     hideRestaurantsButton.hidden = false;
   });
 
-  hideRestaurantsButton.addEventListener("click", () => {
+  hideRestaurantsButton.addEventListener('click', () => {
     restaurantList.hidden = true;
     hideRestaurantsButton.hidden = true;
     showRestaurantsButton.hidden = false;
